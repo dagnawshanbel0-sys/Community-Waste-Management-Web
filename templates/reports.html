@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block page_heading %}Reports{% endblock %}
+{% block content %}
+<div class="page-intro"><div><h2>Collection performance</h2><p>Summary of the current request status records.</p></div></div>
+<section class="panel report-panel"><div class="panel-heading"><div><h3>Request status summary</h3><p>{{ total_requests }} total collection request(s)</p></div></div>
+{% set statuses = [('PENDING','Pending'),('ASSIGNED','Assigned'),('IN_PROGRESS','In progress'),('COMPLETED','Completed'),('CANCELLED','Cancelled')] %}
+{% for key, label in statuses %}<div class="report-row"><div><span>{{ label }}</span><strong>{{ totals.get(key, 0) }}</strong></div><div class="bar-track"><div class="bar-fill {{ key|lower }}" style="width: {{ (totals.get(key, 0) / total_requests * 100) if total_requests else 0 }}%"></div></div></div>{% endfor %}
+</section>
+{% endblock %}

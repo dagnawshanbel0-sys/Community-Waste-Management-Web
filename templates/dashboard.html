@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_heading %}Overview{% endblock %}
+{% block content %}
+<section class="welcome-panel"><div><span class="eyebrow light">COMMUNITY CLEANLINESS OVERVIEW</span><h2>Good work starts with<br>an organized community.</h2><p>Manage residents, collection teams and waste reports from one place.</p><a class="btn btn-light" href="{{ url_for('collection_requests') }}">View collection requests →</a></div><div class="welcome-art">♻</div></section>
+<section class="stat-grid">
+  <article class="stat-card"><div class="stat-top"><span>Registered residents</span><b class="stat-icon green">♙</b></div><strong>{{ stats.residents }}</strong><small>Community members</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Collection workers</span><b class="stat-icon blue">♧</b></div><strong>{{ stats.workers }}</strong><small>Available team records</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Total requests</span><b class="stat-icon orange">☷</b></div><strong>{{ stats.requests }}</strong><small>All submitted reports</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Completed</span><b class="stat-icon purple">✓</b></div><strong>{{ stats.completed }}</strong><small>{{ stats.pending }} pending requests</small></article>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h3>Recent collection requests</h3><p>Latest activity submitted by residents</p></div><a class="text-link" href="{{ url_for('collection_requests') }}">View all →</a></div>
+  {% if recent %}<div class="table-wrap"><table><thead><tr><th>Request</th><th>Resident</th><th>Location</th><th>Waste type</th><th>Assigned worker</th><th>Status</th></tr></thead><tbody>
+  {% for row in recent %}<tr><td>#{{ row.id }}</td><td class="strong">{{ row.resident }}</td><td>{{ row.location }}</td><td>{{ row.waste_type }}</td><td>{{ row.worker }}</td><td><span class="status {{ row.status|lower }}">{{ row.status.replace('_',' ') }}</span></td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty-state"><span>☷</span><h3>No requests yet</h3><p>Create a resident and submit the first collection request.</p><a class="btn btn-primary" href="{{ url_for('residents') }}">Add a resident</a></div>{% endif %}
+</section>
+{% endblock %}

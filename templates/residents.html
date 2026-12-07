@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Residents{% endblock %}
+{% block page_heading %}Residents{% endblock %}
+{% block content %}
+<div class="page-intro"><div><h2>Resident directory</h2><p>Register community members who can submit collection requests.</p></div></div>
+<div class="content-grid">
+<section class="panel form-panel"><div class="panel-heading"><div><h3>Add a resident</h3><p>Enter the resident's contact details.</p></div></div>
+<form method="post" class="form">
+<label>Full name<input name="full_name" required placeholder="e.g. Hana Tesfaye"></label>
+<label>Phone number<input name="phone" required placeholder="e.g. 09XXXXXXXX"></label>
+<label>Neighborhood / area<input name="area" required placeholder="e.g. Bole"></label>
+<button class="btn btn-primary" type="submit">＋ Register resident</button></form></section>
+<section class="panel"><div class="panel-heading"><div><h3>Registered residents</h3><p>{{ residents|length }} resident record(s)</p></div></div>
+{% if residents %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Area</th></tr></thead><tbody>{% for r in residents %}<tr><td>#{{ r.id }}</td><td class="strong">{{ r.full_name }}</td><td>{{ r.phone }}</td><td>{{ r.area }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><span>♙</span><p>No residents registered yet.</p></div>{% endif %}</section>
+</div>
+{% endblock %}

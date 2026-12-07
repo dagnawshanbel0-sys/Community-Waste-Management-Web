@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Workers{% endblock %}
+{% block page_heading %}Collection workers{% endblock %}
+{% block content %}
+<div class="page-intro"><div><h2>Collection team</h2><p>Keep a directory of workers who can be assigned to collection requests.</p></div></div>
+<div class="content-grid">
+<section class="panel form-panel"><div class="panel-heading"><div><h3>Register a worker</h3><p>Add a collection team member.</p></div></div>
+<form method="post" class="form"><label>Full name<input name="full_name" required placeholder="Worker full name"></label><label>Phone number<input name="phone" required placeholder="Worker phone number"></label><button class="btn btn-primary" type="submit">＋ Register worker</button></form></section>
+<section class="panel"><div class="panel-heading"><div><h3>Worker directory</h3><p>{{ workers|length }} worker record(s)</p></div></div>
+{% if workers %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th></tr></thead><tbody>{% for w in workers %}<tr><td>#{{ w.id }}</td><td class="strong">{{ w.full_name }}</td><td>{{ w.phone }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><span>♧</span><p>No workers registered yet.</p></div>{% endif %}</section>
+</div>
+{% endblock %}

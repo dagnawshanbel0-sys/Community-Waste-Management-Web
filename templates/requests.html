@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Collection requests{% endblock %}
+{% block page_heading %}Collection requests{% endblock %}
+{% block content %}
+<div class="page-intro"><div><h2>Waste collection requests</h2><p>Record reports, assign workers and monitor collection progress.</p></div></div>
+<section class="panel form-panel request-form"><div class="panel-heading"><div><h3>Create a request</h3><p>Submit a new waste collection report for a registered resident.</p></div></div>
+{% if residents %}<form method="post" class="form form-grid">
+<label>Resident<select name="resident_id" required><option value="">Choose resident</option>{% for r in residents %}<option value="{{ r.id }}">{{ r.full_name }} — {{ r.area }}</option>{% endfor %}</select></label>
+<label>Collection location<input name="location" required placeholder="Street, landmark or area"></label>
+<label>Waste type<select name="waste_type" required><option value="">Choose type</option><option>Household</option><option>Plastic</option><option>Organic</option><option>Mixed</option><option>Other</option></select></label>
+<label class="wide">Description<textarea name="description" rows="2" placeholder="Describe the waste collection issue"></textarea></label>
+<div><button class="btn btn-primary" type="submit">＋ Submit request</button></div>
+</form>{% else %}<div class="notice">Register at least one resident before creating a collection request. <a href="{{ url_for('residents') }}">Go to residents →</a></div>{% endif %}
+</section>
+<section class="panel"><div class="panel-heading panel-heading-wrap"><div><h3>All requests</h3><p>Search and update collection request records.</p></div><form class="search-form" method="get"><input name="q" value="{{ search }}" placeholder="Search ID, resident, area..."><button class="btn btn-secondary">Search</button></form></div>
+{% if requests %}<div class="table-wrap"><table><thead><tr><th>Request</th><th>Resident / area</th><th>Location</th><th>Waste</th><th>Worker assignment</th><th>Status</th></tr></thead><tbody>
+{% for r in requests %}<tr><td class="strong">#{{ r.id }}</td><td>{{ r.resident }}<small class="cell-sub">{{ r.area }}</small></td><td>{{ r.location }}</td><td>{{ r.waste_type }}</td>
+<td><form class="inline-form" method="post" action="{{ url_for('assign_request', request_id=r.id) }}"><select name="worker_id" aria-label="Choose worker"><option value="">Select worker</option>{% for w in workers %}<option value="{{ w.id }}">{{ w.full_name }}</option>{% endfor %}</select><button class="mini-btn" type="submit">Assign</button></form><span class="cell-sub">{{ r.worker }}</span></td>
+<td><form class="inline-form" method="post" action="{{ url_for('update_status', request_id=r.id) }}"><select name="status" aria-label="Update status">{% for s in ['PENDING','ASSIGNED','IN_PROGRESS','COMPLETED','CANCELLED'] %}<option value="{{ s }}" {% if r.status == s %}selected{% endif %}>{{ s.replace('_',' ') }}</option>{% endfor %}</select><button class="mini-btn" type="submit">Save</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty-state"><span>☷</span><p>No matching collection requests found.</p></div>{% endif %}
+</section>
+{% endblock %}
